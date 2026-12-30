@@ -43,9 +43,10 @@ nav .btn{padding:.8rem 1.1rem}nav .btn:hover{color:var(--ink)}
 .me .two{align-items:center}
 .me img{display:block;width:100%;height:auto;border-radius:4px}
 .me p{margin-top:1.2rem}
-figure{margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid var(--line)}
 blockquote{font-weight:600;font-size:1.45rem;line-height:1.35;text-wrap:pretty}
-figure+figure{margin-top:1.6rem}
+.say{padding-bottom:var(--pad)}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(2.5rem,6vw,5.5rem);margin-top:2.2rem}
+figure{padding-block:1.7rem 2rem;border-top:1px solid var(--line)}
 figcaption{margin-top:.7rem;color:var(--soft)}
 .cost{background:var(--orange);color:var(--ink);padding-block:var(--pad)}
 .price{font-size:clamp(4.2rem,11vw,8.5rem);margin-top:1rem;font-variant-numeric:lining-nums}
@@ -83,7 +84,7 @@ form small{font-size:1rem;color:var(--soft)}
 footer{padding-block:2.2rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem}
 footer span{margin-right:auto}
-@media(max-width:820px){.two,.faq .two{grid-template-columns:minmax(0,1fr)}nav a:not(.name):not(.btn){display:none}.top{height:calc(92svh - 4.25rem)}.hero p{font-size:1.15rem}.top img{object-position:58% 50%}}
+@media(max-width:820px){.quotes{grid-template-columns:minmax(0,1fr)}.two,.faq .two{grid-template-columns:minmax(0,1fr)}nav a:not(.name):not(.btn){display:none}.top{height:calc(92svh - 4.25rem)}.hero p{font-size:1.15rem}.top img{object-position:58% 50%}}
 @media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -103,10 +104,14 @@ footer span{margin-right:auto}
   <img src="crowd.jpg" width="1200" height="1203" alt="Brandon taking a selfie from the DJ booth with a big crowd behind him" loading="lazy">
   <div><h2>That's me up front</h2>
     <p>I'm Brandon. I've DJ'd a lot of bar nights around the Rockford area, and a bar crowd lets you know pretty quick when the music isn't working. At a wedding I do it the same way, where I watch who's dancing and pick the next song from there.</p>
-    <p>I was nominated for a RAMI, the Rockford Area Music Industry award, in 2026.</p>
-    <figure><blockquote>“With the lighting, music and customer service, he is the whole package.”</blockquote><figcaption>Angie, bar manager, on Facebook</figcaption></figure>
-    <figure><blockquote>“Best DJ in town!!!!”</blockquote><figcaption>Benjy, on Facebook</figcaption></figure></div>
+    <p>I was nominated for a RAMI, the Rockford Area Music Industry award, in 2026.</p></div>
 </div></section>
+<section class="say"><div class="wrap"><h2>What people say on Facebook</h2><div class="quotes">
+  <figure><blockquote>“With the lighting, music and customer service, he is the whole package.”</blockquote><figcaption>Angie, bar manager</figcaption></figure>
+  <figure><blockquote>“Also a HUGE Thank you to Dj B-side for rocking the house last night, He killed it!!”</blockquote><figcaption>Fibber's Bar &amp; Grill, after their 2023 Halloween party</figcaption></figure>
+  <figure><blockquote>“A huge shoutout to DJ B-Side for bringing the energy and keeping the party going all afternoon!”</blockquote><figcaption>Sips in the Park, after their 2026 tailgate party</figcaption></figure>
+  <figure><blockquote>“Best DJ in town!!!!”</blockquote><figcaption>Benjy</figcaption></figure>
+</div></div></section>
 <section class="cost" id="price"><div class="wrap two">
   <div><h2>Weddings start at</h2><p class="price">$1,095</p>
     <p>The final number depends on your date and how far out the venue is. Send me both and I'll write back with a real price.</p>
