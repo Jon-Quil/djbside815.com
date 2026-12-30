@@ -102,7 +102,7 @@ footer span{margin-right:auto}
   </dl>
 </div></section>
 <section class="book" id="book"><div class="wrap two">
-  <div><h2>Check your date</h2><p>Tell me when it is and where you're having it. I'll write back to say if I'm open and what it would cost.</p><p>You can also just email me at <a href="mailto:djbsidebooking@gmail.com">djbsidebooking@gmail.com</a>.</p></div>
+  <div><h2>Check your date</h2><p>Tell me when it is and where you're having it. I'll write back to say if I'm open and what it would cost.</p><p>You can also just email me at <a href="mailto:djbside815@gmail.com">djbside815@gmail.com</a>.</p></div>
   <form id="f">
     <label>Your name<input name="name" autocomplete="name" required></label>
     <label>Date of the event<input name="date" type="date" required></label>
@@ -159,7 +159,7 @@ if(!still){new IntersectionObserver(e=>on=e[0].isIntersecting).observe(c);reques
 const f=$("f");
 f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),day=new Date(d.get("date")+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
 const body=`Name: ${d.get("name")}\nDate: ${day}\nVenue: ${d.get("venue")||"Not picked yet"}\n\n${d.get("note")}`;
-location.href="mailto:djbsidebooking@gmail.com?subject="+encodeURIComponent("Checking a date: "+day)+"&body="+encodeURIComponent(body);
-$("msg").textContent="If your email didn't open, write to djbsidebooking@gmail.com with your date and venue."};
+location.href="mailto:djbside815@gmail.com?subject="+encodeURIComponent("Checking a date: "+day)+"&body="+encodeURIComponent(body);
+$("msg").textContent="If your email didn't open, write to djbside815@gmail.com with your date and venue."};
 </script>
 </body></html>
