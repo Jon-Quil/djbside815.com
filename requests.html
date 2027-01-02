@@ -103,6 +103,16 @@ legend{font-weight:600;font-size:1rem;margin-bottom:.35rem;padding:0}
 small{display:block;font-size:.95rem;color:var(--soft)}
 #done p{margin-top:1rem;font-size:1.25rem}
 #done .btn{margin-top:1.6rem}
+.tip{display:block;text-align:center;margin-top:1.4rem;background:transparent;border:2px solid var(--orange);color:var(--white)}
+.tip:hover{background:var(--orange);color:var(--ink)}
+#q{margin-top:3rem}
+#q h2{font-size:1.7rem}
+#q ol{list-style:none;padding:0;margin-top:.9rem}
+#q li{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-top:1px solid #40363a;overflow-wrap:anywhere}
+#q li span,#q li time{display:block;font-size:.95rem;color:var(--soft)}
+#q li time{white-space:nowrap}
+#q li.played b{text-decoration:line-through;font-weight:500;color:var(--soft)}
+#none{margin-top:.6rem;color:var(--soft)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -123,18 +133,24 @@ small{display:block;font-size:.95rem;color:var(--soft)}
   <label class="hp" aria-hidden="true">Leave this empty<input name="web" tabindex="-1" autocomplete="off"></label>
   <p id="err" role="alert"></p>
   <button class="btn">Send it to the booth</button>
-  <small>This goes straight to my phone through a free app called ntfy. Please keep it to the song and leave out anything private.</small>
+  <small>Your song and first name go on the list below where everybody can see them. The note only goes to me.</small>
 </form>
+</div>
+<div id="soon" hidden>
+<h1>Requests are almost ready</h1>
+<p style="margin-top:1rem;font-size:1.25rem">I'm still setting this page up. For now just come up to the booth and tell me what you want to hear.</p>
 </div>
 <div id="done" hidden>
 <h1 tabindex="-1" id="got">Got it</h1>
 <p id="what"></p>
 <button class="btn" id="again">Send another one</button>
 </div>
+<a class="btn tip" href="https://cash.app/$brandonbunch23" target="_blank" rel="noopener">Tip the DJ on Cash App</a>
+<section id="q" hidden><h2>Tonight's requests</h2><p id="none">Nothing yet. You could be first.</p><ol id="list"></ol></section>
 </main>
 <footer><div class="wrap"><span>Need a DJ for your own party?</span><a href="./?utm_source=requests">Check your date</a><a href="privacy.html">Privacy</a></div></footer>
 <script>
-const TOPIC="bside-requests-7b8972014e",WAIT=20,$=i=>document.getElementById(i),f=$("f"),b=f.querySelector(".btn");
+const API="",WAIT=20,$=i=>document.getElementById(i),f=$("f"),b=f.querySelector(".btn");
 const sing=()=>f.kind.value=="Karaoke";
 function swap(){f.who.required=sing();$("who").textContent=sing()?"Name I should call up":"Your first name (optional)"}
 f.addEventListener("change",swap);addEventListener("pageshow",swap);
@@ -146,21 +162,35 @@ f.onsubmit=async e=>{
   const left=Math.ceil(WAIT-(Date.now()-last.get())/1000);
   if(left>0&&left<=WAIT){$("err").textContent=`Give it ${left} more seconds and then send the next one.`;return}
   const title=v("song")+(v("artist")?" by "+v("artist"):"");
-  const lines=[sing()?"KARAOKE: "+v("who")+" wants to sing":"Play it"+(v("who")?", from "+v("who"):"")];
-  if(v("note"))lines.push(v("note"));
   const text=sing()?`You're in for ${title}, ${v("who")}. Listen for your name.`:`I've got your request for ${title}. I'll work it in if it fits.`;
-  b.disabled=true;b.textContent="Sending";
+  let at=Date.now();b.disabled=true;b.textContent="Sending";
   try{
     if(!f.web.value){
-      const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
-      const r=await fetch("https://ntfy.sh/",{method:"POST",signal:c.signal,body:JSON.stringify({topic:TOPIC,title,message:lines.join("\n"),tags:[sing()?"microphone":"musical_note"],priority:4})});
-      clearTimeout(t);if(!r.ok)throw r.status;
+      const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
+      const r=await fetch(API,{method:"POST",signal:c.signal,body:JSON.stringify({type:sing()?"Karaoke":"DJ",song:v("song"),artist:v("artist"),name:v("who"),note:v("note")})});
+      const j=await r.json();clearTimeout(t);if(!j.ok)throw j.why;at=j.at;
     }
-    last.set();$("what").textContent=text;$("ask").hidden=true;$("done").hidden=false;$("got").focus();
-    f.song.value=f.artist.value=f.note.value="";
-  }catch(x){$("err").textContent=x===429?"A lot of requests are coming in right now. Try again in a minute, or come up and tell me.":"That didn't go through. Check your signal and try again, or just come up and tell me."}
+    last.set();$("what").textContent=text+" It came in at "+clock(at)+".";$("ask").hidden=true;$("done").hidden=false;$("got").focus();
+    f.song.value=f.artist.value=f.note.value="";load();
+  }catch(x){$("err").textContent=x==="busy"?"A lot of requests are coming in right now. Try again in a minute, or come up and tell me.":"That didn't go through. Check your signal and try again, or just come up and tell me."}
   b.disabled=false;b.textContent="Send it to the booth";
 };
+function clock(n){return new Date(n).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
+function el(t,s){const e=document.createElement(t);e.textContent=s;return e}
+async function load(){
+  if(!API||document.hidden)return;
+  try{
+    const j=await(await fetch(API)).json();if(!j.ok)return;
+    $("list").replaceChildren(...j.list.sort((a,b)=>a.played-b.played||a.at-b.at).map(x=>{
+      const li=el("li",""),d=el("div","");if(x.played)li.className="played";
+      d.append(el("b",x.song));
+      const s=[x.artist,(x.type=="Karaoke"?"Karaoke":"")+(x.name?(x.type=="Karaoke"?", ":"For ")+x.name:"")].filter(Boolean).join(" | ");
+      if(s)d.append(el("span",s));
+      li.append(d,el("time",x.played?"Played":clock(x.at)));return li}));
+    $("none").hidden=j.list.length>0;$("q").hidden=false;
+  }catch(e){}
+}
+if(API){load();setInterval(load,20000);document.addEventListener("visibilitychange",load)}else{$("ask").hidden=true;$("soon").hidden=false}
 $("again").onclick=()=>{$("done").hidden=true;$("ask").hidden=false;f.song.focus()};
 </script>
 </body></html>
